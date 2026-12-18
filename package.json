@@ -1,0 +1,2 @@
+{ "name":"office-hub","private":true,
+  "scripts":{"install:all":"cd server && npm i && cd ../client && npm i","build":"cd client && npm run build","start":"cd server && npm start","dev:server":"cd server && npm run dev","dev:client":"cd client && npm run dev"} }

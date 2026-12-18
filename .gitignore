@@ -1,0 +1,6 @@
+node_modules
+dist
+server/uploads
+server/office.db*
+.DS_Store
+.env*

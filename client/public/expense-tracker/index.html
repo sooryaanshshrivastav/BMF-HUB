@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d97706">
+<title>Bharat Mahotsav Festivals LLP — Expense Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f3f4f6;--card:#ffffff;--ink:#111827;--muted:#6b7280;--line:#e2e5ea;--brand:#142629;--accent:#d97706;--accent-dark:#b45309;--accent-ink:#ffffff;--in:#0a7d3e;--out:#c0392b;--warn:#b45309;--chip:#fef3dc;--field:#ffffff;--hdr-bg:#ffffff;--hdr-ink:#111827}
+@media (prefers-color-scheme:dark){:root{--bg:#0f171a;--card:#142024;--ink:#f3f4f6;--muted:#9ca3af;--line:#26373d;--brand:#142629;--accent:#f59e0b;--accent-dark:#d97706;--accent-ink:#111827;--in:#4cd08a;--out:#ff8a7a;--warn:#fbbf24;--chip:#292214;--field:#0f171a;--hdr-bg:#142024;--hdr-ink:#f3f4f6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:var(--hdr-bg);color:var(--hdr-ink);border-top:3px solid var(--accent);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 6px;object-fit:contain}
+header h1{font-size:16px;margin:0;font-weight:700;line-height:1.25}
+header small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:2px}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px;font-weight:500;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent);background:var(--chip)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn.small{padding:4px 8px;font-size:12px}
+.btn.danger{color:var(--out)}
+header .btn{background:var(--card);color:var(--ink);border-color:var(--line)}
+header .btn:hover{border-color:var(--accent);background:var(--chip)}
+nav{display:flex;gap:4px;padding:12px 20px 0;max-width:1280px;margin:auto}
+nav button{border:0;background:transparent;color:var(--muted);padding:9px 16px;border-radius:8px 8px 0 0;cursor:pointer;font:inherit;font-weight:700;border-bottom:3px solid transparent}
+nav button.on{color:var(--accent);border-bottom-color:var(--accent)}
+main{max-width:1280px;margin:auto;padding:16px 20px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:15px;color:var(--ink)}
+.grid{display:grid;gap:12px}
+.form{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:3px;font-weight:700}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.wide{grid-column:span 2}
+@media (max-width:520px){.wide{grid-column:span 1}}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;padding:8px;border:0;background:var(--field);color:var(--muted);cursor:pointer;font:inherit;font-weight:700}
+.seg button.on.in{background:var(--in);color:#fff}.seg button.on.out{background:var(--out);color:#fff}
+.calc{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:10px 12px;background:var(--chip);border-radius:8px}
+.calc b{font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi span{font-size:12px;color:var(--muted);font-weight:700}
+.kpi b{display:block;font-size:19px;margin-top:2px}
+.in{color:var(--in)}.out{color:var(--out)}.warn{color:var(--warn)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th{background:var(--brand);color:#fff;text-align:left;padding:8px 10px;font-size:12px;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:var(--chip)}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700;background:var(--chip)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;background:var(--chip)}
+.tag.paid{color:var(--in)}.tag.pending{color:var(--warn)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.bar{height:8px;background:var(--chip);border-radius:4px;min-width:80px}.bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+details{margin-bottom:12px}summary{cursor:pointer;font-weight:700;padding:6px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+.note{font-size:12px;color:var(--muted)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;max-width:90vw}
+#toast.show{opacity:1}
+.hide{display:none!important}
+.printhead{display:none}
+@media print{header,nav,.noprint,.btn{display:none!important}body{background:#fff;color:#000}.card,.kpi{border-color:#ccc;break-inside:avoid}th{background:#ddd!important;color:#000!important;-webkit-print-color-adjust:exact}.printhead{display:flex;align-items:center;gap:12px;margin-bottom:10px}.printhead img{height:50px}main{padding:0}#tab-entries,#tab-help{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.jpg" alt="Bharat Mahotsav Festivals LLP logo">
+  <h1>Bharat Mahotsav Festivals LLP<small>Expense &amp; Cash Flow Tracker</small></h1>
+  <div class="spacer"></div>
+  <button class="btn" id="btnImport">⬆ Import Excel / Backup</button>
+  <button class="btn" id="btnExport">⬇ Export to Excel</button>
+  <button class="btn" id="btnCsv">⬇ Download CSV</button>
+  <button class="btn" id="btnBackup">💾 Backup</button>
+  <input type="file" id="fileIn" accept=".xlsx,.xls,.csv,.json" class="hide">
+</header>
+<nav>
+  <button data-tab="entries" class="on">Entries</button>
+  <button data-tab="reports">Reports</button>
+  <button data-tab="help">Help</button>
+</nav>
+<main>
+
+<section id="tab-entries">
+  <div class="card">
+    <h2 id="formTitle">New entry</h2>
+    <div class="grid form">
+      <div><label>Date</label><input type="date" id="fDate"></div>
+      <div><label>Entry type</label>
+        <div class="seg"><button type="button" id="tIn" class="on in">Inflow (received)</button><button type="button" id="tOut">Outflow (spent)</button></div></div>
+      <div><label>Category</label><select id="fCat"></select></div>
+      <div class="wide"><label>What was it for? (description)</label><input id="fDesc" placeholder="e.g. 50% advance — website project"></div>
+      <div><label id="lParty">Received from (client)</label><input id="fParty" placeholder="Name"></div>
+      <div><label>Invoice / Ref no.</label><input id="fRef" placeholder="e.g. Q-MD-04-R2"></div>
+      <div><label>Payment mode</label><select id="fMode"></select></div>
+      <div><label>Base amount (₹, excl. GST)</label><input type="number" id="fBase" min="0" step="0.01" placeholder="0.00"></div>
+      <div><label>GST rate</label><select id="fRate"><option value="0">0%</option><option value="0.05">5%</option><option value="0.12">12%</option><option value="0.18" selected>18%</option><option value="0.28">28%</option></select></div>
+      <div><label>Status</label><select id="fStatus"><option>Paid</option><option>Pending</option></select></div>
+      <div class="wide"><label>Notes (optional)</label><input id="fNotes"></div>
+    </div>
+    <div class="calc"><span>GST: <b id="cGst">₹0.00</b></span><span>Total: <b id="cTot">₹0.00</b></span><div class="spacer"></div>
+      <button class="btn hide" id="btnCancel">Cancel edit</button>
+      <button class="btn primary" id="btnSave">Add entry</button></div>
+  </div>
+
+  <div class="kpis" id="entKpis"></div>
+
+  <div class="card">
+    <div class="row noprint" style="margin-bottom:12px">
+      <input id="qSearch" placeholder="Search description, party, ref…" style="max-width:280px">
+      <select id="qType" style="max-width:150px"><option value="">All types</option><option>Inflow</option><option>Outflow</option></select>
+      <select id="qStatus" style="max-width:150px"><option value="">All status</option><option>Paid</option><option>Pending</option></select>
+      <select id="qCat" style="max-width:220px"></select>
+    </div>
+    <div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Category / Used for</th><th>Party</th><th>Ref</th><th class="n">Base</th><th class="n">GST</th><th class="n">Total</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table></div>
+    <div class="empty hide" id="emptyMsg">No entries yet. Add your first payment received or expense above, or import your Excel tracker.</div>
+  </div>
+</section>
+
+<section id="tab-reports" class="hide">
+  <div class="printhead"><img src="logo.jpg" alt="Bharat Mahotsav Festivals LLP logo"><div><b style="font-size:18px">Bharat Mahotsav Festivals LLP</b><br><span id="printSub"></span></div></div>
+  <div class="card noprint"><div class="row">
+    <div><label>Financial year (April – March)</label><select id="rFY" style="min-width:170px"></select></div>
+    <div class="spacer"></div>
+    <button class="btn" id="btnPrint">🖨 Print / Save as PDF</button>
+  </div>
+  <p class="note" style="margin:10px 0 0">Reports count only entries marked <b>Paid</b>. Pending entries appear under receivables / payables.</p></div>
+  <div class="kpis" id="repKpis"></div>
+  <div class="card"><h2>Monthly cash flow</h2><div id="chart"></div>
+    <div class="tw"><table><thead><tr><th>Month</th><th class="n">Inflow</th><th class="n">Outflow</th><th class="n">Net</th><th class="n">Closing balance</th><th class="n">GST collected</th><th class="n">GST paid</th><th class="n">Net GST</th></tr></thead><tbody id="mRows"></tbody><tfoot id="mFoot"></tfoot></table></div>
+    <div class="row noprint" style="margin-top:10px"><label style="margin:0">Opening balance at start of FY (₹)</label><input type="number" id="rOpen" step="0.01" style="max-width:160px"></div>
+  </div>
+  <div class="two">
+    <div class="card"><h2>Where the money went (by category)</h2><div class="tw"><table style="min-width:340px"><tbody id="catOut"></tbody></table></div></div>
+    <div class="card"><h2>Where the money came from (by category)</h2><div class="tw"><table style="min-width:340px"><tbody id="catIn"></tbody></table></div></div>
+  </div>
+  <details open class="card"><summary>Payments received — entry-wise with dates</summary><div class="tw"><table><thead><tr><th>#</th><th>Date</th><th>Received from</th><th>Ref</th><th>Category / Description</th><th>Mode</th><th class="n">Total</th></tr></thead><tbody id="stIn"></tbody><tfoot id="stInF"></tfoot></table></div></details>
+  <details open class="card"><summary>Money spent — entry-wise with dates &amp; purpose</summary><div class="tw"><table><thead><tr><th>#</th><th>Date</th><th>Paid to</th><th>Ref</th><th>Used for</th><th>Mode</th><th class="n">Total</th></tr></thead><tbody id="stOut"></tbody><tfoot id="stOutF"></tfoot></table></div></details>
+</section>
+
+<section id="tab-help" class="hide">
+  <div class="card">
+    <h2>How to use</h2>
+    <ol>
+      <li><b>Add entries</b> on the Entries tab: pick Inflow (money received) or Outflow (money spent), the category, a short “what was it for”, and the base amount. GST and total are calculated automatically.</li>
+      <li><b>Status:</b> choose Paid once the money has actually moved; keep Pending for unpaid invoices or bills.</li>
+      <li><b>Reports</b> tab shows monthly cash flow, category breakdown and dated statements of money received and spent. Use Print / Save as PDF to share.</li>
+      <li><b>Export to Excel</b> downloads a workbook with Ledger, Monthly, Received and Spent sheets. The Ledger sheet uses the same columns as your Company_Expense_Tracker.xlsx, so you can paste its rows straight into that file’s Ledger.</li>
+      <li><b>Import</b> reads the Ledger sheet of Company_Expense_Tracker.xlsx (or an export from this tool, or a backup file). Duplicates are skipped.</li>
+    </ol>
+    <p class="note">Your data is saved only in this browser on this computer. Use <b>Backup</b> regularly and keep the file safe. Clearing browser data will erase entries that are not backed up. Excel export needs an internet connection the first time the page loads (it falls back to CSV if offline).</p>
+    <button class="btn danger" id="btnWipe">Delete all data in this browser</button>
+  </div>
+</section>
+</main>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function(){
+"use strict";
+var KEY="mdExpenseTracker.v1";
+var DEF={Inflow:["Client Payments - Projects","Advance Received","Maintenance Retainer","Other Income","Founder / Capital Funding","Refunds Received"],
+Outflow:["Salaries & Contractors","Hosting & Cloud","Domain & Software Subscriptions","Third-party APIs / SMS / Email","Marketing & Ads","Office Rent & Utilities","Travel & Meetings","Professional Fees (CA / Legal)","Govt. & Compliance (ROC / GST)","Equipment & Hardware","Bank Charges","Taxes (TDS / Income Tax)","Miscellaneous"]};
+var MODES=["Bank Transfer / NEFT","UPI","Cheque","Cash","Credit Card","Payment Gateway"];
+var S={entries:[],cats:JSON.parse(JSON.stringify(DEF)),opening:{}};
+var curType="Inflow",editId=null;
+var $=function(s){return document.querySelector(s)};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&d.entries){S=d;S.cats=S.cats||JSON.parse(JSON.stringify(DEF));S.opening=S.opening||{};}}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Could not save in this browser — please use Backup.")}}
+function toast(m){var t=$("#toast");t.textContent=m;t.className="show";clearTimeout(toast.t);toast.t=setTimeout(function(){t.className=""},2600)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function r2(n){return Math.round((n+Number.EPSILON)*100)/100}
+function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function gstOf(e){return r2(e.base*e.rate)}function totOf(e){return r2(e.base+gstOf(e))}
+function fdate(s){if(!s)return"";var p=s.split("-");var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return p[2]+"-"+m[+p[1]-1]+"-"+p[0]}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function opts(sel,arr,keep){var v=sel.value;sel.innerHTML=arr.map(function(x){return"<option>"+esc(x)+"</option>"}).join("");if(keep&&arr.indexOf(v)>-1)sel.value=v}
+
+/* ---------- form ---------- */
+function setType(t){curType=t;$("#tIn").className=t==="Inflow"?"on in":"";$("#tOut").className=t==="Outflow"?"on out":"";
+ $("#lParty").textContent=t==="Inflow"?"Received from (client)":"Paid to (vendor / person)";fillCat()}
+function fillCat(sel){var c=$("#fCat"),v=sel||c.value,list=S.cats[curType].slice();c.innerHTML=list.map(function(x){return"<option>"+esc(x)+"</option>"}).join("")+"<option value='__new'>＋ Add new category…</option>";if(list.indexOf(v)>-1)c.value=v}
+function calc(){var b=parseFloat($("#fBase").value)||0,r=parseFloat($("#fRate").value)||0,g=r2(b*r);$("#cGst").textContent=inr(g);$("#cTot").textContent=inr(r2(b+g))}
+function resetForm(){editId=null;$("#formTitle").textContent="New entry";$("#btnSave").textContent="Add entry";$("#btnCancel").classList.add("hide");
+ ["#fDesc","#fParty","#fRef","#fNotes","#fBase"].forEach(function(s){$(s).value=""});$("#fDate").value=today();$("#fStatus").value="Paid";calc()}
+function saveEntry(){
+ var base=parseFloat($("#fBase").value);
+ if(!$("#fDate").value){toast("Please choose a date.");return}
+ if(!(base>=0)||isNaN(base)){toast("Please enter the base amount.");return}
+ if(!$("#fDesc").value.trim()){toast("Please write what it was for.");return}
+ var e={id:editId||uid(),date:$("#fDate").value,type:curType,category:$("#fCat").value,description:$("#fDesc").value.trim(),party:$("#fParty").value.trim(),ref:$("#fRef").value.trim(),mode:$("#fMode").value,base:r2(base),rate:parseFloat($("#fRate").value),status:$("#fStatus").value,notes:$("#fNotes").value.trim()};
+ if(editId){S.entries=S.entries.map(function(x){return x.id===editId?e:x});toast("Entry updated.")}else{S.entries.push(e);toast("Entry added.")}
+ save();resetForm();renderAll()}
+function editEntry(id){var e=S.entries.filter(function(x){return x.id===id})[0];if(!e)return;editId=id;setType(e.type);
+ $("#fDate").value=e.date;$("#fCat").value=e.category;$("#fDesc").value=e.description;$("#fParty").value=e.party;$("#fRef").value=e.ref;$("#fMode").value=e.mode;$("#fBase").value=e.base;$("#fRate").value=String(e.rate);$("#fStatus").value=e.status;$("#fNotes").value=e.notes;
+ $("#formTitle").textContent="Edit entry";$("#btnSave").textContent="Save changes";$("#btnCancel").classList.remove("hide");calc();window.scrollTo({top:0,behavior:"smooth"})}
+
+/* ---------- entries view ---------- */
+function filtered(){var q=$("#qSearch").value.toLowerCase(),t=$("#qType").value,s=$("#qStatus").value,c=$("#qCat").value;
+ return S.entries.filter(function(e){return(!t||e.type===t)&&(!s||e.status===s)&&(!c||e.category===c)&&(!q||(e.description+" "+e.party+" "+e.ref+" "+e.category+" "+e.notes).toLowerCase().indexOf(q)>-1)}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0})}
+function renderEntries(){
+ var all=S.cats.Inflow.concat(S.cats.Outflow);var qc=$("#qCat"),v=qc.value;qc.innerHTML="<option value=''>All categories</option>"+all.map(function(x){return"<option>"+esc(x)+"</option>"}).join("");qc.value=v;
+ var list=filtered(),i=0,o=0,tb=0,tg=0,tt=0;
+ $("#rows").innerHTML=list.map(function(e){var g=gstOf(e),t=totOf(e);tb+=e.base;tg+=g;tt+=t;
+  return"<tr><td>"+fdate(e.date)+"</td><td class='"+(e.type==="Inflow"?"in":"out")+"'><b>"+e.type+"</b></td><td><b>"+esc(e.category)+"</b><br><span class='note'>"+esc(e.description)+"</span></td><td>"+esc(e.party)+"</td><td>"+esc(e.ref)+"</td><td class='n'>"+inr(e.base)+"</td><td class='n'>"+inr(g)+"</td><td class='n'><b>"+inr(t)+"</b></td><td><span class='tag "+e.status.toLowerCase()+"'>"+e.status+"</span></td><td class='n noprint'>"+(e.status==="Pending"?"<button class='btn small' data-a='paid' data-id='"+e.id+"'>Mark paid</button> ":"")+"<button class='btn small' data-a='edit' data-id='"+e.id+"'>Edit</button> <button class='btn small danger' data-a='del' data-id='"+e.id+"'>Delete</button></td></tr>"}).join("");
+ $("#foot").innerHTML=list.length?"<tr><td colspan='5'>Total (shown)</td><td class='n'>"+inr(tb)+"</td><td class='n'>"+inr(tg)+"</td><td class='n'>"+inr(tt)+"</td><td colspan='2'></td></tr>":"";
+ $("#emptyMsg").classList.toggle("hide",S.entries.length>0);
+ var P=S.entries.filter(function(e){return e.status==="Paid"}),pi=0,po=0,rin=0,rout=0;
+ P.forEach(function(e){if(e.type==="Inflow")pi+=totOf(e);else po+=totOf(e)});
+ S.entries.forEach(function(e){if(e.status==="Pending"){if(e.type==="Inflow")rin+=totOf(e);else rout+=totOf(e)}});
+ $("#entKpis").innerHTML=kpi("Received (paid)",inr(pi),"in")+kpi("Spent (paid)",inr(po),"out")+kpi("Net cash",inr(pi-po),pi-po>=0?"in":"out")+kpi("Pending receivables",inr(rin),"warn")+kpi("Pending payables",inr(rout),"warn")}
+function kpi(l,v,c){return"<div class='kpi'><span>"+l+"</span><b class='"+(c||"")+"'>"+v+"</b></div>"}
+
+/* ---------- reports ---------- */
+var MN=["Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar"];
+function fyOf(ds){var y=+ds.slice(0,4),m=+ds.slice(5,7);return m>=4?y:y-1}
+function fyList(){var set={};set[fyOf(today())]=1;S.entries.forEach(function(e){set[fyOf(e.date)]=1});return Object.keys(set).map(Number).sort(function(a,b){return b-a})}
+function renderReports(){
+ var sel=$("#rFY"),cur=sel.value,fys=fyList();sel.innerHTML=fys.map(function(y){return"<option value='"+y+"'>FY "+y+"–"+String(y+1).slice(2)+"</option>"}).join("");
+ if(cur&&fys.indexOf(+cur)>-1)sel.value=cur;var fy=+sel.value;
+ $("#printSub").textContent="Expense & cash-flow report — FY "+fy+"–"+String(fy+1).slice(2);
+ var open=S.opening[fy]||0;$("#rOpen").value=open||"";
+ var P=S.entries.filter(function(e){return e.status==="Paid"&&fyOf(e.date)===fy});
+ var mo=MN.map(function(n,i){return{n:n+" "+(i<9?fy:fy+1),i:0,o:0,gi:0,go:0}});
+ P.forEach(function(e){var m=+e.date.slice(5,7),idx=m>=4?m-4:m+8,x=mo[idx];if(e.type==="Inflow"){x.i+=totOf(e);x.gi+=gstOf(e)}else{x.o+=totOf(e);x.go+=gstOf(e)}});
+ var bal=open,ti=0,to=0,tgi=0,tgo=0;
+ $("#mRows").innerHTML=mo.map(function(x){bal+=x.i-x.o;ti+=x.i;to+=x.o;tgi+=x.gi;tgo+=x.go;
+  return"<tr><td>"+x.n+"</td><td class='n'>"+inr(x.i)+"</td><td class='n'>"+inr(x.o)+"</td><td class='n "+(x.i-x.o>=0?"in":"out")+"'>"+inr(x.i-x.o)+"</td><td class='n'>"+inr(bal)+"</td><td class='n'>"+inr(x.gi)+"</td><td class='n'>"+inr(x.go)+"</td><td class='n'>"+inr(x.gi-x.go)+"</td></tr>"}).join("");
+ $("#mFoot").innerHTML="<tr><td>FY total</td><td class='n'>"+inr(ti)+"</td><td class='n'>"+inr(to)+"</td><td class='n'>"+inr(ti-to)+"</td><td class='n'>"+inr(bal)+"</td><td class='n'>"+inr(tgi)+"</td><td class='n'>"+inr(tgo)+"</td><td class='n'>"+inr(tgi-tgo)+"</td></tr>";
+ var pend=S.entries.filter(function(e){return e.status==="Pending"}),pr=0,pp=0;pend.forEach(function(e){if(e.type==="Inflow")pr+=totOf(e);else pp+=totOf(e)});
+ $("#repKpis").innerHTML=kpi("Received",inr(ti),"in")+kpi("Spent",inr(to),"out")+kpi("Net cash flow",inr(ti-to),ti-to>=0?"in":"out")+kpi("Closing balance",inr(bal))+kpi("Net GST payable",inr(tgi-tgo))+kpi("Pending receivables",inr(pr),"warn")+kpi("Pending payables",inr(pp),"warn");
+ chart(mo);
+ function cats(type,id,tot){var map={};P.filter(function(e){return e.type===type}).forEach(function(e){map[e.category]=(map[e.category]||0)+totOf(e)});
+  var arr=Object.keys(map).map(function(k){return[k,map[k]]}).sort(function(a,b){return b[1]-a[1]});
+  $(id).innerHTML=arr.length?arr.map(function(a){var p=tot?a[1]/tot*100:0;return"<tr><td>"+esc(a[0])+"</td><td class='n'>"+inr(a[1])+"</td><td style='width:38%'><div class='bar'><i style='width:"+p.toFixed(1)+"%'></i></div></td><td class='n'>"+p.toFixed(1)+"%</td></tr>"}).join("")+"<tr><td><b>Total</b></td><td class='n'><b>"+inr(tot)+"</b></td><td></td><td></td></tr>":"<tr><td class='empty'>No paid entries in this year yet.</td></tr>"}
+ cats("Outflow","#catOut",to);cats("Inflow","#catIn",ti);
+ function st(type,id,fid,spent){var L=P.filter(function(e){return e.type===type}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}),t=0;
+  $(id).innerHTML=L.length?L.map(function(e,i){t+=totOf(e);return"<tr><td>"+(i+1)+"</td><td>"+fdate(e.date)+"</td><td>"+esc(e.party)+"</td><td>"+esc(e.ref)+"</td><td>"+(spent?"<b>"+esc(e.category)+"</b> — ":"<b>"+esc(e.category)+"</b><br><span class='note'>")+esc(e.description)+(spent?"":"</span>")+"</td><td>"+esc(e.mode)+"</td><td class='n'><b>"+inr(totOf(e))+"</b></td></tr>"}).join(""):"<tr><td colspan='7' class='empty'>Nothing recorded for this year.</td></tr>";
+  $(fid).innerHTML=L.length?"<tr><td colspan='6'>Total ("+L.length+" entries)</td><td class='n'>"+inr(t)+"</td></tr>":""}
+ st("Inflow","#stIn","#stInF",false);st("Outflow","#stOut","#stOutF",true)}
+function chart(mo){var W=900,H=220,pad=34,max=Math.max.apply(null,mo.map(function(x){return Math.max(x.i,x.o)}).concat([1])),bw=(W-pad*2)/12,s="";
+ for(var g=0;g<=4;g++){var y=H-24-(H-50)*g/4;s+="<line x1='"+pad+"' x2='"+(W-6)+"' y1='"+y+"' y2='"+y+"' stroke='currentColor' opacity='.12'/>"}
+ mo.forEach(function(x,i){var hi=(H-50)*x.i/max,ho=(H-50)*x.o/max,cx=pad+i*bw;
+  s+="<rect x='"+(cx+bw*.14)+"' y='"+(H-24-hi)+"' width='"+bw*.33+"' height='"+hi+"' rx='2' fill='var(--in)'><title>"+x.n+" inflow "+inr(x.i)+"</title></rect>";
+  s+="<rect x='"+(cx+bw*.5)+"' y='"+(H-24-ho)+"' width='"+bw*.33+"' height='"+ho+"' rx='2' fill='var(--out)'><title>"+x.n+" outflow "+inr(x.o)+"</title></rect>";
+  s+="<text x='"+(cx+bw/2)+"' y='"+(H-8)+"' font-size='11' text-anchor='middle' fill='currentColor' opacity='.7'>"+x.n.split(" ")[0]+"</text>"});
+ s+="<text x='"+pad+"' y='12' font-size='11' fill='currentColor' opacity='.7'>Max "+inr(max)+"  ·  green = inflow, red = outflow</text>";
+ $("#chart").innerHTML="<svg viewBox='0 0 "+W+" "+H+"' width='100%' style='color:var(--ink)' role='img' aria-label='Monthly inflow and outflow chart'>"+s+"</svg>"}
+
+function renderAll(){renderEntries();renderReports()}
+
+/* ---------- export / import ---------- */
+function serial(ds){var p=ds.split("-");return(Date.UTC(+p[0],+p[1]-1,+p[2])-Date.UTC(1899,11,30))/864e5}
+function ledgerAOA(list){var h=["Date","Entry Type","Category","Description","Party (Client / Vendor)","Invoice / Ref No.","Payment Mode","Base Amount (₹, excl. GST)","GST Rate","GST Amount (₹)","Total Amount (₹)","Status","Notes"];
+ return[h].concat(list.map(function(e){return[e.date,e.type,e.category,e.description,e.party,e.ref,e.mode,e.base,e.rate,gstOf(e),totOf(e),e.status,e.notes]}))}
+function download(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function sheetFrom(aoa,dateCols,fmt){var ws=XLSX.utils.aoa_to_sheet(aoa);
+ for(var r=1;r<aoa.length;r++)dateCols.forEach(function(c){var ref=XLSX.utils.encode_cell({r:r,c:c}),cell=ws[ref];if(cell&&typeof aoa[r][c]==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(aoa[r][c])){cell.t="n";cell.v=serial(aoa[r][c]);cell.z="dd-mmm-yyyy"}});
+ (fmt||[]).forEach(function(f){for(var r=1;r<aoa.length;r++){var cell=ws[XLSX.utils.encode_cell({r:r,c:f[0]})];if(cell&&typeof cell.v==="number")cell.z=f[1]}});return ws}
+function exportCsv(msg){
+ var sorted=S.entries.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+ var rows=ledgerAOA(sorted).map(function(r){return r.map(function(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+ download("Bharat_Mahotsav_Expense_Export_"+today()+".csv",new Blob(["\ufeff"+rows],{type:"text/csv;charset=utf-8;"}));
+ toast(typeof msg==="string"?msg:"CSV file downloaded.");
+}
+function exportXlsx(){
+ var sorted=S.entries.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+ if(!window.XLSX){exportCsv("Excel library not loaded (offline?) — saved as CSV instead.");return}
+ var wb=XLSX.utils.book_new(),money="#,##0.00";
+ var ws=sheetFrom(ledgerAOA(sorted),[0],[[7,money],[8,"0%"],[9,money],[10,money]]);ws["!cols"]=[12,11,30,38,28,18,22,18,9,15,17,10,30].map(function(w){return{wch:w}});XLSX.utils.book_append_sheet(wb,ws,"Ledger");
+ var fy=+$("#rFY").value||fyOf(today()),P=sorted.filter(function(e){return e.status==="Paid"&&fyOf(e.date)===fy});
+ function stmt(type,spent){var a=[["S.No","Date","Invoice / Ref No.",spent?"Paid To":"Received From","Category",spent?"Used For":"Description","Payment Mode","Base Amount (₹)","GST (₹)","Total (₹)"]],n=0;P.filter(function(e){return e.type===type}).forEach(function(e){a.push([++n,e.date,e.ref,e.party,e.category,e.description,e.mode,e.base,gstOf(e),totOf(e)])});return sheetFrom(a,[1],[[7,money],[8,money],[9,money]])}
+ XLSX.utils.book_append_sheet(wb,stmt("Inflow",false),"Received");XLSX.utils.book_append_sheet(wb,stmt("Outflow",true),"Spent");
+ var m=[["Month","Inflow (₹)","Outflow (₹)","Net (₹)","GST Collected (₹)","GST Paid (₹)"]];
+ MN.forEach(function(n,i){var a=0,b=0,c=0,d=0;P.forEach(function(e){var mm=+e.date.slice(5,7),idx=mm>=4?mm-4:mm+8;if(idx===i){if(e.type==="Inflow"){a+=totOf(e);c+=gstOf(e)}else{b+=totOf(e);d+=gstOf(e)}}});m.push([n+" "+(i<9?fy:fy+1),r2(a),r2(b),r2(a-b),r2(c),r2(d)])});
+ XLSX.utils.book_append_sheet(wb,sheetFrom(m,[],[[1,money],[2,money],[3,money],[4,money],[5,money]]),"Monthly FY"+fy);
+ XLSX.writeFile(wb,"Bharat_Mahotsav_Expense_Export_"+today()+".xlsx");toast("Excel file downloaded.")}
+function toIso(v){if(v==null||v==="")return"";if(typeof v==="number"){var d=new Date(Date.UTC(1899,11,30)+Math.floor(v)*864e5);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")}
+ v=String(v).trim();var m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
+ m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);if(m)return m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");
+ var d=new Date(v);if(!isNaN(d))return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return""}
+function addEntries(arr){var added=0,seen={};S.entries.forEach(function(e){seen[[e.date,e.type,e.base,e.description,e.party].join("|")]=1});
+ arr.forEach(function(e){var k=[e.date,e.type,e.base,e.description,e.party].join("|");if(seen[k])return;seen[k]=1;e.id=uid();
+  ["Inflow","Outflow"].forEach(function(t){});if(S.cats[e.type].indexOf(e.category)<0&&e.category)S.cats[e.type].push(e.category);S.entries.push(e);added++});return added}
+function importFile(f){var rd=new FileReader(),isJson=/\.json$/i.test(f.name);
+ rd.onload=function(){try{
+  if(isJson){var d=JSON.parse(rd.result);if(!d.entries)throw 0;var n=addEntries(d.entries.map(function(e){return e}));if(d.cats)["Inflow","Outflow"].forEach(function(t){(d.cats[t]||[]).forEach(function(c){if(S.cats[t].indexOf(c)<0)S.cats[t].push(c)})});save();fillCat();renderAll();toast("Backup restored: "+n+" new entries.");return}
+  if(!window.XLSX){toast("Excel reader not loaded — connect to the internet and reload.");return}
+  var wb=XLSX.read(rd.result,{type:"array"}),ws=wb.Sheets["Ledger"]||wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:""}),hi=-1;
+  for(var i=0;i<rows.length;i++){if(String(rows[i][0]).trim().toLowerCase()==="date"){hi=i;break}}
+  if(hi<0)throw new Error("no header");var H=rows[hi].map(function(x){return String(x).toLowerCase()});
+  function ix(s){for(var i=0;i<H.length;i++)if(H[i].indexOf(s)===0||H[i].indexOf(s)>-1)return i;return-1}
+  var c={date:ix("date"),type:ix("entry type"),cat:ix("category"),desc:ix("description"),party:ix("party"),ref:ix("ref"),mode:ix("payment mode"),base:ix("base amount"),rate:ix("gst rate"),status:ix("status"),notes:ix("notes")},out=[];
+  for(var r=hi+1;r<rows.length;r++){var x=rows[r],date=toIso(x[c.date]),base=parseFloat(x[c.base]);if(!date||isNaN(base))continue;
+   var notes=c.notes>-1?String(x[c.notes]):"";if(/^SAMPLE ROW/i.test(notes))continue;
+   var rate=parseFloat(x[c.rate]);if(isNaN(rate))rate=0;if(rate>1)rate/=100;
+   var type=/out/i.test(String(x[c.type]))?"Outflow":"Inflow";
+   out.push({date:date,type:type,category:String(x[c.cat]||"Miscellaneous"),description:String(x[c.desc]||""),party:String(c.party>-1?x[c.party]:""),ref:String(c.ref>-1?x[c.ref]:""),mode:String(c.mode>-1&&x[c.mode]?x[c.mode]:"Bank Transfer / NEFT"),base:r2(base),rate:rate,status:/pend/i.test(String(x[c.status]))?"Pending":"Paid",notes:notes})}
+  var n=addEntries(out);save();fillCat();renderAll();toast("Imported "+n+" new entries"+(out.length-n?" ("+(out.length-n)+" duplicates skipped)":"")+".")
+ }catch(err){toast("Could not read that file. Use the Excel tracker’s Ledger sheet, an export from this tool, or a backup file.")}};
+ if(isJson)rd.readAsText(f);else rd.readAsArrayBuffer(f)}
+
+/* ---------- wiring ---------- */
+document.addEventListener("click",function(ev){var b=ev.target.closest("[data-a]");if(!b)return;var id=b.dataset.id,a=b.dataset.a;
+ if(a==="edit")editEntry(id);
+ if(a==="paid"){S.entries.forEach(function(e){if(e.id===id)e.status="Paid"});save();renderAll();toast("Marked as paid.")}
+ if(a==="del"&&confirm("Delete this entry?")){S.entries=S.entries.filter(function(e){return e.id!==id});save();renderAll();toast("Entry deleted.")}});
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x===b)});["entries","reports","help"].forEach(function(t){$("#tab-"+t).classList.toggle("hide",t!==b.dataset.tab)});if(b.dataset.tab==="reports")renderReports()}});
+$("#tIn").onclick=function(){setType("Inflow")};$("#tOut").onclick=function(){setType("Outflow")};
+$("#fCat").onchange=function(){if(this.value==="__new"){var n=prompt("New category name:");if(n&&n.trim()){n=n.trim();if(S.cats[curType].indexOf(n)<0)S.cats[curType].push(n);save();fillCat(n);renderEntries()}else fillCat()}};
+$("#fBase").oninput=calc;$("#fRate").onchange=calc;
+$("#btnSave").onclick=saveEntry;$("#btnCancel").onclick=resetForm;
+["#qSearch","#qType","#qStatus","#qCat"].forEach(function(s){$(s).oninput=renderEntries});
+$("#rFY").onchange=renderReports;
+$("#rOpen").onchange=function(){S.opening[+$("#rFY").value]=parseFloat(this.value)||0;save();renderReports()};
+$("#btnExport").onclick=exportXlsx;
+$("#btnCsv").onclick=function(){exportCsv()};
+$("#btnBackup").onclick=function(){download("Expense_Backup_"+today()+".json",new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));toast("Backup downloaded.")};
+$("#btnImport").onclick=function(){$("#fileIn").click()};
+$("#fileIn").onchange=function(){if(this.files[0])importFile(this.files[0]);this.value=""};
+$("#btnPrint").onclick=function(){window.print()};
+$("#btnWipe").onclick=function(){if(confirm("Delete ALL entries stored in this browser? This cannot be undone.")){try{localStorage.removeItem(KEY)}catch(e){}S={entries:[],cats:JSON.parse(JSON.stringify(DEF)),opening:{}};fillCat();resetForm();renderAll();toast("All data deleted.")}};
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.closest("#tab-entries .form")&&e.target.tagName!=="SELECT")saveEntry()});
+
+load();opts($("#fMode"),MODES);setType("Inflow");resetForm();renderAll();
+})();
+</script>
+</body>
+</html>
